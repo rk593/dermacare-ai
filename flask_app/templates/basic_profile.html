@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Basic Profile · DermaCare AI{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center px-6 py-16">
+
+    <div class="w-full max-w-4xl rounded-[36px] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl shadow-emerald-500/10 p-10">
+
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-sm mb-5">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Step 2 · Personal Details
+            </div>
+
+            <h1 class="text-5xl font-bold text-white mb-4">
+                Build Your Skin Profile
+            </h1>
+
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                These details help DermaCare AI personalize your skin analysis and recommendations.
+            </p>
+        </div>
+
+        <form action="/advanced-profile" method="POST">
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="rounded-3xl border border-white/10 bg-black/30 p-6">
+                    <label class="block text-sm font-semibold text-emerald-300 mb-3">
+                        Full Name
+                    </label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                        class="w-full rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-white placeholder-gray-400 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition"
+                    >
+                </div>
+
+                <div class="rounded-3xl border border-white/10 bg-black/30 p-6">
+                    <label class="block text-sm font-semibold text-emerald-300 mb-3">
+                        Age
+                    </label>
+                    <input
+                        type="number"
+                        name="age"
+                        placeholder="Enter your age"
+                        required
+                        class="w-full rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-white placeholder-gray-400 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 transition"
+                    >
+                </div>
+
+                <div class="rounded-3xl border border-white/10 bg-black/30 p-6">
+                    <label class="block text-sm font-semibold text-sky-300 mb-3">
+                        Gender
+                    </label>
+                    <select
+                        name="gender"
+                        required
+                        class="w-full rounded-2xl border border-white/10 bg-gray-900 px-5 py-4 text-white outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition"
+                    >
+                        <option value="">Select gender</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                        <option value="other">Other</option>
+                        <option value="prefer_not_to_say">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="rounded-3xl border border-white/10 bg-black/30 p-6">
+                    <label class="block text-sm font-semibold text-fuchsia-300 mb-3">
+                        Skin Type
+                    </label>
+                    <select
+                        name="skin_type"
+                        required
+                        class="w-full rounded-2xl border border-white/10 bg-gray-900 px-5 py-4 text-white outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-400/20 transition"
+                    >
+                        <option value="">Select skin type</option>
+                        <option value="oily">Oily</option>
+                        <option value="dry">Dry</option>
+                        <option value="combination">Combination</option>
+                        <option value="sensitive">Sensitive</option>
+                        <option value="normal">Normal</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="mt-10 rounded-3xl border border-emerald-400/20 bg-emerald-500/10 p-6 text-center">
+                <p class="text-gray-300 mb-6">
+                    Your profile will be used only to personalize skincare suggestions.
+                </p>
+
+                <button
+                    type="submit"
+                    class="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 text-black font-bold text-lg shadow-2xl shadow-emerald-500/30 hover:scale-105 hover:shadow-emerald-500/50 transition duration-300"
+                >
+                    Continue to Lifestyle
+                    <span class="text-2xl">↗</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

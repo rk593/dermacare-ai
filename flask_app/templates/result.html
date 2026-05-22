@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}AI Result · DermaCare AI{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen px-6 py-14">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- TOP -->
+
+        <div class="text-center mb-12">
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-sm mb-5">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                AI Analysis Completed
+            </div>
+
+            <h1 class="text-5xl font-bold text-white mb-4">
+                Skin Analysis Result
+            </h1>
+
+            <p class="text-gray-400 text-lg">
+                DermaCare AI generated your personalized skincare insights.
+            </p>
+
+        </div>
+
+        <!-- RESULT GRID -->
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- LEFT -->
+
+            <div class="space-y-8">
+
+                <!-- IMAGE -->
+
+<div class="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-2xl p-6 shadow-2xl shadow-emerald-500/10">
+
+    <h2 class="text-2xl font-semibold text-white mb-5">
+        Uploaded Image
+    </h2>
+
+    <div class="rounded-3xl overflow-hidden border border-white/10">
+
+        {% if preview_image_data %}
+
+        <img
+            src="{{ url_for('static', filename=preview_image_data) }}"
+            class="w-full h-[420px] object-cover"
+        >
+
+        {% else %}
+
+        <div class="h-[420px] flex flex-col items-center justify-center bg-black/30 text-gray-400">
+            <div class="text-5xl mb-4">🧴</div>
+            <p>No image preview available</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+                
+
+         
+
+
+                <!-- PREDICTION -->
+
+                <div class="grid grid-cols-2 gap-6">
+
+                    <div class="rounded-3xl border border-emerald-400/20 bg-emerald-500/10 p-6">
+
+                        <p class="text-gray-300 text-sm mb-3">
+                            Predicted Condition
+                        </p>
+
+                        <h2 class="text-4xl font-bold text-emerald-400">
+                            {{ prediction.label }}
+                        </h2>
+
+                    </div>
+
+                    <div class="rounded-3xl border border-sky-400/20 bg-sky-500/10 p-6">
+
+                        <p class="text-gray-300 text-sm mb-3">
+                            Confidence Score
+                        </p>
+
+                        <h2 class="text-4xl font-bold text-sky-400">
+                            {{ prediction.confidence }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="space-y-8">
+
+                <!-- SUMMARY -->
+
+                <div class="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-2xl p-8 shadow-2xl shadow-fuchsia-500/10">
+
+                    <h2 class="text-3xl font-bold text-white mb-5">
+                        AI Skin Analysis
+                    </h2>
+
+                    <p class="text-gray-300 leading-8 text-lg">
+
+                        {{ ai_skin_profile.analysis_summary }}
+
+                    </p>
+
+                </div>
+
+                <!-- ROUTINE -->
+
+                <div class="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-2xl p-8">
+
+                    <h2 class="text-3xl font-bold text-white mb-6">
+                        Recommended Routine
+                    </h2>
+
+                    <div class="space-y-4">
+
+                        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/20 p-5">
+                            <h3 class="text-xl font-semibold text-emerald-300 mb-2">
+                                Morning Routine
+                            </h3>
+
+                            <p class="text-gray-300">
+                                Cleanser → Vitamin C Serum → Moisturizer → SPF 50 Sunscreen
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl bg-sky-500/10 border border-sky-400/20 p-5">
+                            <h3 class="text-xl font-semibold text-sky-300 mb-2">
+                                Night Routine
+                            </h3>
+
+                            <p class="text-gray-300">
+                                Gentle Cleanser → Niacinamide Serum → Hydrating Moisturizer
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTS -->
+
+                <div class="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-2xl p-8">
+
+                    <h2 class="text-3xl font-bold text-white mb-6">
+                        Product Focus
+                    </h2>
+
+                    <div class="flex flex-wrap gap-4">
+
+                        <div class="px-5 py-3 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300">
+                            Niacinamide
+                        </div>
+
+                        <div class="px-5 py-3 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-300">
+                            Salicylic Acid
+                        </div>
+
+                        <div class="px-5 py-3 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/20 text-fuchsia-300">
+                            Ceramides
+                        </div>
+
+                        <div class="px-5 py-3 rounded-full bg-amber-500/10 border border-amber-400/20 text-amber-300">
+                            SPF Protection
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <div class="mt-14 text-center">
+
+            <a
+                href="/dashboard"
+                class="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 text-black font-bold text-lg shadow-2xl shadow-emerald-500/30 hover:scale-105 hover:shadow-emerald-500/50 transition duration-300"
+            >
+
+                Go To Dashboard
+
+                <span class="text-2xl">
+                    ↗
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

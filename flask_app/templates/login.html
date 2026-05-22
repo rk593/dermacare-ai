@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:85vh;
+">
+
+    <div style="
+width:420px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 0 35px rgba(34,197,94,0.12);
+padding:40px;
+border-radius:20px;
+text-align:center;
+">
+
+        <h1 style="
+color:white;
+font-size:34px;
+font-weight:800;
+margin-bottom:10px;
+">
+Welcome Back
+</h1>
+
+        <p style="
+color:#cbd5e1;
+font-size:16px;
+margin-bottom:30px;
+">
+Login to continue
+</p>
+
+        <!-- LOGIN FORM -->
+        <form method="POST">
+
+            <input 
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+                style="
+                width:100%;
+                padding:14px;
+                border:1px solid #ccc;
+                border-radius:10px;
+                margin-bottom:20px;
+                box-sizing:border-box;
+                color:black;
+                background:#f8f9fa;
+                font-size:15px;
+                "
+            >
+
+            <div style="
+            position:relative;
+            margin-bottom:25px;
+            ">
+
+                <input 
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                    style="
+                    width:100%;
+                    padding:14px;
+                    border:1px solid #ccc;
+                    border-radius:10px;
+                    box-sizing:border-box;
+                    color:black;
+                    background:#f8f9fa;
+                    font-size:15px;
+                    "
+                >
+
+                <span 
+                    onclick="togglePassword()"
+                    style="
+                    position:absolute;
+                    right:15px;
+                    top:14px;
+                    cursor:pointer;
+                    font-size:18px;
+                    "
+                >
+                    👁️
+                </span>
+
+            </div>
+
+            <button 
+type="submit"
+
+style="
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:14px;
+background:linear-gradient(to right,#4ade80,#22c55e);
+color:black;
+font-size:17px;
+font-weight:800;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(34,197,94,0.35);
+"
+
+onmouseover="this.style.transform='scale(1.03)'"
+onmouseout="this.style.transform='scale(1)'"
+>
+
+Login
+
+</button>
+
+        </form>
+
+
+        {% if error %}
+        <p style="
+        color:red;
+        margin-top:15px;
+        ">
+            {{ error }}
+        </p>
+        {% endif %}
+
+
+        <p style="
+color:#cbd5e1;
+margin-top:25px;
+font-size:15px;
+">
+Don’t have an account?
+
+<a href="/signup" style="
+color:#4ade80;
+font-weight:700;
+text-decoration:none;
+">
+Create Account
+</a>
+
+</p>
+            
+
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    var x = document.getElementById("password");
+
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+}
+</script>
+
+{% endblock %}

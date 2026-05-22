@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image · DermaCare AI{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center px-6 py-16">
+
+    <div class="w-full max-w-6xl rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl shadow-emerald-500/10 p-10">
+
+        <!-- HEADING -->
+
+        <div class="text-center mb-12">
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-sm mb-5">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                AI Powered Skin Analysis
+            </div>
+
+            <h1 class="text-5xl font-bold text-white mb-4">
+                Upload Facial Images
+            </h1>
+
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                Upload front, left and right face images for accurate AI-powered
+                skin analysis using ResNet50 + OpenAI.
+            </p>
+
+        </div>
+
+        <!-- ERROR -->
+
+        {% if error_message %}
+
+        <div class="mb-8 rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-red-300 text-sm">
+            {{ error_message }}
+        </div>
+
+        {% endif %}
+
+        <!-- FORM -->
+
+        <form action="/basic-profile" method="POST" enctype="multipart/form-data">
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- FRONT -->
+
+                <label class="block">
+
+                    <div class="relative border-2 border-dashed border-emerald-400/30 hover:border-emerald-400/60 transition rounded-3xl bg-gradient-to-br from-gray-900/80 to-black/70 p-8 cursor-pointer text-center group h-full">
+
+                        <div class="flex flex-col items-center justify-center">
+
+                            <div class="h-20 w-20 rounded-full bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+
+                                <span class="text-4xl">📸</span>
+
+                            </div>
+
+                            <h2 class="text-white text-2xl font-semibold mb-3">
+                                Front View
+                            </h2>
+
+                            <p class="text-gray-400 text-sm mb-5">
+                                Upload clear front face image
+                            </p>
+
+                            <div class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-500 text-black font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 transition">
+                                Choose Image
+                            </div>
+
+                        </div>
+
+                        <input
+    type="file"
+    name="front_image"
+    accept="image/*"
+    required
+    class="absolute inset-0 opacity-0 cursor-pointer"
+    onchange="showTick('frontTick')"
+>
+
+<div id="frontTick" class="hidden mt-4 text-emerald-400 text-lg font-semibold">
+    ✓ Uploaded
+</div>
+
+                    </div>
+
+                </label>
+
+                <!-- LEFT -->
+
+                <label class="block">
+
+                    <div class="relative border-2 border-dashed border-sky-400/30 hover:border-sky-400/60 transition rounded-3xl bg-gradient-to-br from-gray-900/80 to-black/70 p-8 cursor-pointer text-center group h-full">
+
+                        <div class="flex flex-col items-center justify-center">
+
+                            <div class="h-20 w-20 rounded-full bg-sky-500/10 border border-sky-400/20 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+
+                                <span class="text-4xl">📷</span>
+
+                            </div>
+
+                            <h2 class="text-white text-2xl font-semibold mb-3">
+                                Left View
+                            </h2>
+
+                            <p class="text-gray-400 text-sm mb-5">
+                                Upload left side face image
+                            </p>
+
+                            <div class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sky-500 text-black font-semibold text-sm shadow-lg shadow-sky-500/30 hover:bg-sky-400 transition">
+                                Choose Image
+                            </div>
+
+                        </div>
+
+                        <input
+    type="file"
+    name="left_image"
+    accept="image/*"
+    required
+    class="absolute inset-0 opacity-0 cursor-pointer"
+    onchange="showTick('leftTick')"
+>
+<div id="leftTick" class="hidden mt-4 text-sky-400 text-lg font-semibold">
+    ✓ Uploaded
+</div>
+
+                    </div>
+
+                </label>
+
+                <!-- RIGHT -->
+
+                <label class="block">
+
+                    <div class="relative border-2 border-dashed border-fuchsia-400/30 hover:border-fuchsia-400/60 transition rounded-3xl bg-gradient-to-br from-gray-900/80 to-black/70 p-8 cursor-pointer text-center group h-full">
+
+                        <div class="flex flex-col items-center justify-center">
+
+                            <div class="h-20 w-20 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/20 flex items-center justify-center mb-5 group-hover:scale-110 transition">
+
+                                <span class="text-4xl">🖼️</span>
+
+                            </div>
+
+                            <h2 class="text-white text-2xl font-semibold mb-3">
+                                Right View
+                            </h2>
+
+                            <p class="text-gray-400 text-sm mb-5">
+                                Upload right side face image
+                            </p>
+
+                            <div class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-fuchsia-500 text-black font-semibold text-sm shadow-lg shadow-fuchsia-500/30 hover:bg-fuchsia-400 transition">
+                                Choose Image
+                            </div>
+
+                        </div>
+
+                        <input
+    type="file"
+    name="right_image"
+    accept="image/*"
+    required
+    class="absolute inset-0 opacity-0 cursor-pointer"
+    onchange="showTick('rightTick')"
+>
+<div id="rightTick" class="hidden mt-4 text-fuchsia-400 text-lg font-semibold">
+    ✓ Uploaded
+</div>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <div class="mt-12 text-center">
+
+                <button
+                    type="submit"
+                    class="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 text-black font-bold text-lg shadow-2xl shadow-emerald-500/30 hover:scale-105 hover:shadow-emerald-500/50 transition duration-300"
+                >
+
+                    Start AI Analysis
+
+                    <span class="text-2xl">
+                        ↗
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- PREVIEW -->
+
+        {% if preview_image_data %}
+
+        <div class="mt-16">
+
+            <h2 class="text-3xl font-bold text-white mb-8 text-center">
+                Uploaded Image
+            </h2>
+
+            <div class="flex justify-center">
+
+                <img
+                    src="data:image/png;base64,{{ preview_image_data }}"
+                    class="rounded-3xl border border-white/10 shadow-2xl max-h-[400px]"
+                >
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- RESULT -->
+
+        {% if prediction %}
+
+        <div class="mt-16 rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-emerald-500/10 to-black/40 p-10">
+
+            <h2 class="text-4xl font-bold text-white mb-10 text-center">
+                AI Prediction Result
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="rounded-2xl bg-black/30 border border-white/10 p-8">
+
+                    <p class="text-gray-400 text-sm mb-3">
+                        Predicted Condition
+                    </p>
+
+                    <h3 class="text-4xl font-bold text-emerald-400">
+                        {{ prediction.label }}
+                    </h3>
+
+                </div>
+
+                <div class="rounded-2xl bg-black/30 border border-white/10 p-8">
+
+                    <p class="text-gray-400 text-sm mb-3">
+                        Confidence Score
+                    </p>
+
+                    <h3 class="text-4xl font-bold text-sky-400">
+                        {{ prediction.confidence }}%
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <!-- AI ANALYSIS -->
+
+            {% if ai_skin_profile %}
+
+            <div class="mt-10 rounded-2xl bg-black/30 border border-white/10 p-8">
+
+                <h3 class="text-3xl font-semibold text-white mb-5">
+                    AI Skin Analysis
+                </h3>
+
+                <p class="text-gray-300 leading-8 text-lg">
+                    {{ ai_skin_profile.analysis_summary }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+function showTick(id) {
+    document.getElementById(id).classList.remove("hidden");
+}
+</script>
+
+{% endblock %}

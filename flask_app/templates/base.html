@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>{% block title %}DermaCare AI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+  </head>
+  <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+    <header class="border-b border-gray-800 bg-gradient-to-r from-emerald-500/10 via-sky-500/5 to-fuchsia-500/10">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="{{ url_for('landing') }}" class="flex items-center gap-2">
+          <div>
+            <p class="font-semibold tracking-tight">DermaCare AI</p>
+            <p class="text-xs text-gray-400">AI skin analysis assistant</p>
+          </div>
+        </a>
+        <nav class="flex items-center gap-4 text-sm">
+          <a
+            href="{{ url_for('landing') }}"
+            class="px-3 py-1.5 rounded-full hover:bg-gray-800 transition"
+            >Home</a
+          >
+ {% if request.path != '/login' %}
+
+<a
+  href="{{ url_for('login') }}"
+  class="px-4 py-1.5 rounded-full bg-emerald-500 text-gray-900 font-medium hover:bg-emerald-400 transition shadow shadow-emerald-500/40"
+>
+  login
+</a>
+
+{% endif %}
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-gray-800 py-4 mt-8">
+      <div class="max-w-6xl mx-auto px-6 text-xs text-gray-500 flex items-center justify-between">
+        <p>DermaCare AI · Face skin analysis and routine assistant</p>
+        <p>For educational and research use only, not a medical device.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+

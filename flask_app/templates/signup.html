@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+background:
+radial-gradient(circle at top left,#14532d 0%,transparent 30%),
+radial-gradient(circle at bottom right,#1e3a8a 0%,transparent 30%);
+">
+
+    <div style="
+    width:430px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 35px rgba(34,197,94,0.12);
+    padding:45px;
+    border-radius:24px;
+    text-align:center;
+    ">
+
+        <h1 style="
+        color:white;
+        font-size:38px;
+        font-weight:800;
+        margin-bottom:10px;
+        ">
+            Create Account
+        </h1>
+
+        <p style="
+        color:#cbd5e1;
+        margin-bottom:35px;
+        ">
+            Join DermaCare AI
+        </p>
+
+        <form method="POST">
+
+            <!-- NAME -->
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required
+
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:18px;
+                border:none;
+                border-radius:14px;
+                background:rgba(255,255,255,0.08);
+                color:white;
+                font-size:15px;
+                box-sizing:border-box;
+                "
+            >
+
+            <!-- EMAIL -->
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:18px;
+                border:none;
+                border-radius:14px;
+                background:rgba(255,255,255,0.08);
+                color:white;
+                font-size:15px;
+                box-sizing:border-box;
+                "
+            >
+
+            <!-- PASSWORD -->
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:25px;
+                border:none;
+                border-radius:14px;
+                background:rgba(255,255,255,0.08);
+                color:white;
+                font-size:15px;
+                box-sizing:border-box;
+                "
+            >
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+
+                style="
+                width:100%;
+                padding:15px;
+                border:none;
+                border-radius:14px;
+                background:linear-gradient(to right,#4ade80,#22c55e);
+                color:black;
+                font-size:17px;
+                font-weight:800;
+                cursor:pointer;
+                transition:0.3s;
+                box-shadow:0 10px 25px rgba(34,197,94,0.35);
+                "
+
+                onmouseover="this.style.transform='scale(1.03)'"
+                onmouseout="this.style.transform='scale(1)'"
+            >
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <p style="
+        color:#cbd5e1;
+        margin-top:25px;
+        font-size:15px;
+        ">
+
+            Already have an account?
+
+            <a href="/login" style="
+            color:#4ade80;
+            font-weight:700;
+            text-decoration:none;
+            ">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
